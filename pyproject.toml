@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redirect-check-lite"
+version = "0.1.0"
+description = "Test a site-move redirect map: does every old URL end on the right new page? CLI and MCP server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Tidy Byte Tools"}]
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.10,<2",
+]
+keywords = ["redirect", "301", "redirect-checker", "redirect-map", "seo", "site-migration", "url", "http", "cli", "mcp", "mcp-server", "website"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://tidybytetools.com/tools/redirect-map-checker/"
+Documentation = "https://tidybytetools.com/tools/redirect-map-checker/"
+Source = "https://github.com/tidybytetools/redirect-check-lite"
+Issues = "https://github.com/tidybytetools/redirect-check-lite/issues"
+Changelog = "https://github.com/tidybytetools/redirect-check-lite/blob/main/CHANGELOG.md"
+
+[project.scripts]
+redirect-check-lite = "redirect_check_lite:main"
+redirect-check-lite-mcp = "redirect_check_lite_mcp:main"
+
+[tool.setuptools]
+py-modules = ["redirect_check_lite", "redirect_check_lite_mcp"]
