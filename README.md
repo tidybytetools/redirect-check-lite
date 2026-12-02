@@ -51,6 +51,9 @@ FAIL  line 4: https://old.example.com/gone  [404]  not-redirected
 
 The exit code is 0 when nothing failed and 2 when something failed, so you can use it in a build check.
 
+<!-- mcp-name: io.github.tidybytetools/redirect-check-lite -->
+<!-- mcp-name: com.tidybytetools/redirect-check-lite -->
+
 ## Install
 
 ```
