@@ -76,7 +76,7 @@ class Cli(unittest.TestCase):
 
     def test_version_and_help_as_real_process(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "redirect_check_lite.py"), "--version"], capture_output=True, text=True)
-        self.assertIn("redirect-check-lite 0.1.0", r.stdout)
+        self.assertIn("redirect-check-lite " + rc.__version__, r.stdout)
         r = subprocess.run([sys.executable, os.path.join(ROOT, "redirect_check_lite.py"), "--help"], capture_output=True, text=True)
         self.assertIn("tidybytetools.com/tools/redirect-map-checker", r.stdout)
 
