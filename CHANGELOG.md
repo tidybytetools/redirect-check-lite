@@ -2,6 +2,11 @@
 
 What changed in redirect-check-lite, newest first.
 
+## 0.1.1 - 2026-12-03
+
+- A site that keeps answering 429 or 503 now gets a new `busy` verdict (a warning) instead of `not-redirected` or `target-broken`. Busy is not broken.
+- Waits as long as the site's `Retry-After` header asks (seconds or an HTTP date, capped at 8 seconds) before trying again; otherwise backs off with random jitter so parallel checks do not retry in lockstep.
+
 ## 0.1.0 - 2026-12-02
 
 - First release.

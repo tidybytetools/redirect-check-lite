@@ -54,4 +54,7 @@ ROUTES = {
     "/old-e": (301, {"Location": "{base}/broken"}),
     "/broken": (500, {}),
     "/new-e": (200, {}),
+    "/busy-old": (429, {"Retry-After": "0"}),
+    "/old-f": (301, {"Location": "{base}/busy-new"}),
+    "/busy-new": (503, {"Retry-After": "0"}),
 }

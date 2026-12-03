@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://tidybytetools.com/tools/redirect-map-checker/",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icons": [
     {
       "src": "https://tidybytetools.com/assets/img/mark-512.png",
@@ -23,7 +23,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "redirect-check-lite",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

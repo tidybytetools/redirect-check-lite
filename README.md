@@ -99,6 +99,7 @@ r["summary"]["readyToLaunch"], r["rows"][0]["verdict"]
 | `loop` | The redirects go in a circle. |
 | `too-many-hops` | More than 10 redirects in a row. |
 | `error` | No answer (site not found, timeout, bad certificate). |
+| `busy` | The site kept answering 429 or 503 (rate limited), so the pair could not be judged. It is a warning, not a failure: run it again later. The tool waits as long as the site's `Retry-After` asks (up to 8 seconds) before trying again. |
 
 It also warns about the map itself: the same old URL listed twice with different targets, old equal to new, and targets that are also old URLs.
 

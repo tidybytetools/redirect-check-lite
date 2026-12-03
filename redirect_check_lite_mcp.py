@@ -31,7 +31,7 @@ def check_redirects(
 
     Use this before or after a site move, a domain change or a URL cleanup. For each pair it returns a
     verdict (ok, chain, temporary-redirect, wrong-status, wrong-target, no-redirect, not-redirected,
-    target-broken, loop, too-many-hops, error), the real status chain (like 301 > 200), the final URL,
+    target-broken, loop, too-many-hops, error, busy), the real status chain (like 301 > 200), the final URL,
     and a plain fix. Does not change anything; it only sends HEAD or GET requests to the URLs you give it.
     Only test sites you own or may test.
 

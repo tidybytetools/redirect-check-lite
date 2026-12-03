@@ -18,11 +18,13 @@ import io
 import re
 import socket
 import ssl
+import random
 import time
 import urllib.parse
 import http.client
+import email.utils
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 PRO_URL = "https://tidybytetools.com/tools/redirect-map-checker/"
 MAX_PAIRS = 200
 UA = "Mozilla/5.0 (compatible; TidyByteTools-RedirectCheckLite/0.1; +https://tidybytetools.com/tools/redirect-map-checker/)"
@@ -32,7 +34,7 @@ REDIRECT = PERMANENT | TEMPORARY
 PASS, WARN, FAIL = "pass", "warn", "fail"
 SEVERITY = {"ok": PASS, "chain": WARN, "temporary-redirect": WARN, "wrong-target": FAIL, "no-redirect": FAIL,
             "not-redirected": FAIL, "target-broken": FAIL, "loop": FAIL, "too-many-hops": FAIL, "error": FAIL,
-            "wrong-status": WARN}
+            "wrong-status": WARN, "busy": WARN}
 ADVICE = {
     "ok": "",
     "chain": "Point the old URL straight at the final page so there is only one redirect.",
@@ -45,7 +47,10 @@ ADVICE = {
     "too-many-hops": "Too many redirects in a row. Point the old URL straight at the final page.",
     "error": "We could not get an answer from this URL. Check the address and try again.",
     "wrong-status": "The redirect works, but its status code is not the one you asked for.",
+    "busy": "The site said it is busy (429 or 503), so this pair could not be judged. Run the check again later.",
 }
+BUSY = {429, 503}
+RETRY_AFTER_CAP = 8.0  # never wait longer than this for one Retry-After
 
 
 # ---------------------------------------------------------------- URL helpers
@@ -239,12 +244,37 @@ def _once(url, method, timeout, ua, ctx):
         resp = conn.getresponse()
         status = resp.status
         loc = resp.getheader("Location")
-        return status, loc, int((time.time() - t0) * 1000)
+        return status, loc, int((time.time() - t0) * 1000), retry_after_secs(resp.getheader("Retry-After"))
     finally:
         try:
             conn.close()
         except Exception:  # noqa: BLE001
             pass
+
+
+def retry_after_secs(value, cap=RETRY_AFTER_CAP, now=None):
+    """Seconds to wait from a Retry-After value (delay-seconds or HTTP-date, RFC 9110 10.2.3), capped. None if absent or bad."""
+    if value is None:
+        return None
+    v = str(value).strip()
+    if not v:
+        return None
+    if v.isdigit():
+        secs = float(v)
+    else:
+        try:
+            when = email.utils.parsedate_to_datetime(v)
+        except (TypeError, ValueError, IndexError):
+            return None
+        if when is None:
+            return None
+        secs = when.timestamp() - (time.time() if now is None else now)
+    return max(0.0, min(secs, cap))
+
+
+def backoff_delay(attempt, base=0.5, cap=4.0, rand=random.random):
+    """Capped exponential backoff with full jitter: a random wait between 0 and min(cap, base * 2**attempt)."""
+    return rand() * min(cap, base * (2 ** attempt))
 
 
 def plain_network_error(e):
@@ -276,21 +306,22 @@ def fetch_hop(url, timeout=20, ua=UA, ctx=None, retries=2, sleep=time.sleep, blo
     last = None
     for attempt in range(retries + 1):
         try:
-            status, loc, ms = _once(url, "HEAD", timeout, ua, ctx)
+            status, loc, ms, wait = _once(url, "HEAD", timeout, ua, ctx)
             if status in (400, 403, 404, 405, 406, 429, 500, 501, 502, 503) and not (loc and status in REDIRECT):
                 try:  # some servers answer HEAD differently from GET: ask again with GET before judging
-                    status2, loc2, ms2 = _once(url, "GET", timeout, ua, ctx)
-                    status, loc, ms = status2, loc2, ms + ms2
+                    status2, loc2, ms2, wait2 = _once(url, "GET", timeout, ua, ctx)
+                    status, loc, ms, wait = status2, loc2, ms + ms2, wait2
                 except Exception:  # noqa: BLE001
                     pass
-            if status in (429, 503) and attempt < retries:
-                sleep(min(2 ** attempt, 4))
+            if status in BUSY and attempt < retries:
+                # Busy is not broken: wait as long as the site asks (capped), else back off with jitter.
+                sleep(wait if wait is not None else backoff_delay(attempt, base=1.0))
                 continue
             return status, loc, ms
         except (socket.timeout, TimeoutError, ConnectionResetError, ConnectionAbortedError, http.client.RemoteDisconnected) as e:
             last = e
             if attempt < retries:
-                sleep(min(0.3 * 2 ** attempt, 2))
+                sleep(backoff_delay(attempt, base=0.3, cap=2.0))
                 continue
             raise
         except ssl.SSLCertVerificationError:
@@ -368,6 +399,10 @@ def judge(old, new, tr, rules, row_expected=None):
         return ("error" if not redirects else "target-broken"), notes
     final_status = tr["final_status"]
     final_url = tr["final_url"]
+    if final_status in BUSY and (not redirects or rules.norm(final_url) == rules.norm(new)):
+        # Still rate-limited after retries: say so instead of calling a working redirect broken.
+        where = "old URL" if not redirects else "new page"
+        return "busy", [f"The {where} answered {final_status} (busy) every time we asked."]
     if not redirects:
         if final_status is not None and 200 <= final_status < 300:
             return "no-redirect", [f"The old URL answers {final_status} and does not redirect."]
