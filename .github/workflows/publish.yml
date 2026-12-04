@@ -36,6 +36,13 @@ jobs:
               exit 1
             fi
           done
+      - name: Check server.json fits the MCP Registry limits
+        run: |
+          len=$(jq -r '.description | length' server.json)
+          if [ "$len" -gt 100 ]; then
+            echo "server.json description is $len characters; the MCP Registry allows 100"
+            exit 1
+          fi
       - name: Build
         run: |
           python -m pip install --upgrade build twine

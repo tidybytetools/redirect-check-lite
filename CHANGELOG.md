@@ -2,6 +2,11 @@
 
 What changed in redirect-check-lite, newest first.
 
+## 0.1.2 - 2026-12-04
+
+- Shorter MCP Registry description (the registry allows 100 characters), so this release also appears in the official MCP Registry. No code changes.
+- The release workflow now checks the server.json description length before publishing to PyPI.
+
 ## 0.1.1 - 2026-12-03
 
 - A site that keeps answering 429 or 503 now gets a new `busy` verdict (a warning) instead of `not-redirected` or `target-broken`. Busy is not broken.

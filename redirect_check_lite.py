@@ -24,7 +24,7 @@ import urllib.parse
 import http.client
 import email.utils
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 PRO_URL = "https://tidybytetools.com/tools/redirect-map-checker/"
 MAX_PAIRS = 200
 UA = "Mozilla/5.0 (compatible; TidyByteTools-RedirectCheckLite/0.1; +https://tidybytetools.com/tools/redirect-map-checker/)"

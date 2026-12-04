@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tidybytetools/redirect-check-lite",
   "title": "redirect-check-lite",
-  "description": "Free: test a site-move redirect map. Follows each old URL and checks the new page, redirect type and chains. First 200 pairs.",
+  "description": "Free: test a site-move redirect map: each old URL, its new page, redirect type and chains. Local.",
   "repository": {
     "url": "https://github.com/tidybytetools/redirect-check-lite",
     "source": "github"
   },
   "websiteUrl": "https://tidybytetools.com/tools/redirect-map-checker/",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "icons": [
     {
       "src": "https://tidybytetools.com/assets/img/mark-512.png",
@@ -23,7 +23,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "redirect-check-lite",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "redirect-check-lite"
-version = "0.1.1"
+version = "0.1.2"
 description = "Test a site-move redirect map: does every old URL end on the right new page? CLI and MCP server."
 readme = "README.md"
 license = "MIT"
