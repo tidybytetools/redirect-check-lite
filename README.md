@@ -17,7 +17,7 @@
 
 Free tool that tests a site-move redirect map. Give it old URL, new URL pairs. It visits every old URL, follows the redirects, and tells you pass, warn or fail for each one, with a fix in plain words.
 
-Need more than 200 pairs, or want to run it from an API or n8n? See the pay-per-use version: **[Redirect Map Checker](https://tidybytetools.com/tools/redirect-map-checker/)**.
+Need more than 200 pairs, or want to run it from an API or n8n? See the pay-per-use version: **[Redirect Map Checker](https://tidybytetools.com/tools/redirect-map-checker/?utm_source=github&utm_medium=readme&utm_campaign=redirect-check-lite)**.
 
 Runs on your own computer. MIT license. Python 3.10 or newer, on Windows, Mac and Linux.
 
@@ -122,7 +122,7 @@ Example config for Claude Desktop or Cursor:
 
 ## What the free tier does and does not do
 
-| | Free (this tool) | Pay per use ([Apify](https://tidybytetools.com/tools/redirect-map-checker/)) |
+| | Free (this tool) | Pay per use ([Apify](https://tidybytetools.com/tools/redirect-map-checker/?utm_source=github&utm_medium=readme&utm_campaign=redirect-check-lite)) |
 |---|---|---|
 | Pairs per run | first 200 | up to 100,000 |
 | Same verdicts and fixes | yes | yes |
@@ -146,6 +146,6 @@ Example config for Claude Desktop or Cursor:
 
 ## Links
 
-- Website: [tidybytetools.com/tools/redirect-map-checker](https://tidybytetools.com/tools/redirect-map-checker/)
+- Website: [tidybytetools.com/tools/redirect-map-checker](https://tidybytetools.com/tools/redirect-map-checker/?utm_source=github&utm_medium=readme&utm_campaign=redirect-check-lite)
 - Source and issues: [github.com/tidybytetools/redirect-check-lite](https://github.com/tidybytetools/redirect-check-lite)
 - More free tools: [github.com/tidybytetools](https://github.com/tidybytetools)
