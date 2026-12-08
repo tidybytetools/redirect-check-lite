@@ -9,6 +9,9 @@
 
 # redirect-check-lite
 
+**Install in Claude Code:** `claude mcp add redirect-check-lite -- uvx redirect-check-lite mcp`  
+**Use it when you ask:** "Check my redirect map after the site move."
+
 [![Tests](https://github.com/tidybytetools/redirect-check-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/redirect-check-lite/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/redirect-check-lite/blob/main/LICENSE)
 
