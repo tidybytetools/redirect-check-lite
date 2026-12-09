@@ -9,6 +9,11 @@
 
 # redirect-check-lite
 
+<!-- tbt-top-cta -->
+[![Run it hosted, no install](https://img.shields.io/badge/Run%20it%20hosted-no%20install-0b7285?style=for-the-badge)](https://apify.com/tidybytetools/redirect-map-checker?ref=readme_top_button)
+
+**One-line install:** `pipx install redirect-check-lite` (or `pip install redirect-check-lite`). Hosted runs are pay per use on Apify. Apify's free plan includes monthly credit, enough to try it.
+
 **Install in Claude Code:** `claude mcp add redirect-check-lite -- uvx redirect-check-lite mcp`  
 **Use it when you ask:** "Check my redirect map after the site move."
 
