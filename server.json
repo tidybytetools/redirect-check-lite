@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://tidybytetools.com/tools/redirect-map-checker/",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "icons": [
     {
       "src": "https://tidybytetools.com/assets/img/mark-512.png",
@@ -23,7 +23,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "redirect-check-lite",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -33,6 +33,13 @@
           "type": "positional",
           "value": "mcp",
           "description": "Starts the MCP server instead of the command-line tool."
+        }
+      ],
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "mcp>=1.10,<2"
         }
       ]
     }
@@ -54,7 +61,7 @@
         "url",
         "website"
       ],
-      "install": "claude mcp add redirect-check-lite -- uvx redirect-check-lite mcp",
+      "install": "claude mcp add redirect-check-lite -- uvx --from \"redirect-check-lite[mcp]\" redirect-check-lite-mcp",
       "use_when": "Check my redirect map after the site move."
     }
   }

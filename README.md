@@ -14,7 +14,7 @@
 
 **One-line install:** `pipx install redirect-check-lite` (or `pip install redirect-check-lite`). Hosted runs are pay per use on Apify. Apify's free plan includes monthly credit, enough to try it.
 
-**Install in Claude Code:** `claude mcp add redirect-check-lite -- uvx redirect-check-lite mcp`  
+**Install in Claude Code:** `claude mcp add redirect-check-lite -- uvx --from "redirect-check-lite[mcp]" redirect-check-lite-mcp`  
 **Use it when you ask:** "Check my redirect map after the site move."
 
 [![Tests](https://github.com/tidybytetools/redirect-check-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/redirect-check-lite/actions/workflows/tests.yml)
@@ -68,6 +68,12 @@ The exit code is 0 when nothing failed and 2 when something failed, so you can u
 pip install redirect-check-lite
 ```
 
+The basic install is small. The MCP server for your AI app is optional and needs the `mcp` extra, which pulls in a bigger package:
+
+```
+pip install "redirect-check-lite[mcp]"
+```
+
 Not on PyPI yet? Install from GitHub: `pip install git+https://github.com/tidybytetools/redirect-check-lite`
 
 ## Use it
@@ -113,7 +119,7 @@ It also warns about the map itself: the same old URL listed twice with different
 
 ## For AI agents (MCP)
 
-Start the MCP server with `uvx redirect-check-lite mcp`. Two tools:
+Start the MCP server with `uvx --from "redirect-check-lite[mcp]" redirect-check-lite-mcp`. Two tools:
 - `check_redirects`: a whole map (a file path or text) in, one row per pair out.
 - `check_one_redirect`: one old URL and the page it should end on.
 
@@ -122,7 +128,7 @@ Both only send web requests to the URLs you give them. They change nothing on yo
 Example config for Claude Desktop or Cursor:
 
 ```json
-{"mcpServers": {"redirect-check-lite": {"command": "uvx", "args": ["redirect-check-lite", "mcp"]}}}
+{"mcpServers": {"redirect-check-lite": {"command": "uvx", "args": ["--from", "redirect-check-lite[mcp]", "redirect-check-lite-mcp"]}}}
 ```
 
 ## What the free tier does and does not do

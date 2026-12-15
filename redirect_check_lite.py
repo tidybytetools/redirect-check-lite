@@ -24,7 +24,7 @@ import urllib.parse
 import http.client
 import email.utils
 
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 PRO_URL = "https://tidybytetools.com/tools/redirect-map-checker/"
 MAX_PAIRS = 200
 UA = "Mozilla/5.0 (compatible; TidyByteTools-RedirectCheckLite/0.1; +https://tidybytetools.com/tools/redirect-map-checker/)"
@@ -544,14 +544,22 @@ def rows_to_csv(rows):
     return buf.getvalue()
 
 
+MCP_HELP = 'The MCP server needs the optional "mcp" package. Install it with:  pip install "redirect-check-lite[mcp]"'
+
+
 def run_mcp():
     try:
         import redirect_check_lite_mcp
     except ImportError as e:
-        print(f"error: the MCP server needs the mcp package ({e}). Run: pip install redirect-check-lite", file=sys.stderr)
+        print(f"error: {MCP_HELP}\n({e})", file=sys.stderr)
         return 1
     redirect_check_lite_mcp.main()
     return 0
+
+
+def mcp_main():
+    """Entry point for the redirect-check-lite-mcp command: a friendly message if the mcp extra is missing."""
+    return run_mcp()
 
 
 def _print_table(res):

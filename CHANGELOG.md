@@ -2,6 +2,11 @@
 
 What changed in redirect-check-lite, newest first.
 
+## 0.2.0 - 2026-12-15
+
+- **Much smaller install.** The `mcp` package is now an optional extra: `pip install "redirect-check-lite[mcp]"`. The basic install no longer pulls in about 30 MB of MCP code. The MCP server works the same when the extra is installed. Without it, `redirect-check-lite-mcp` prints what to install and stops.
+- MCP app setups now start the server with `uvx --from "redirect-check-lite[mcp]" redirect-check-lite-mcp`. The old short command `uvx redirect-check-lite mcp` prints the install hint instead of starting.
+
 ## 0.1.2 - 2026-12-04
 
 - Shorter MCP Registry description (the registry allows 100 characters), so this release also appears in the official MCP Registry. No code changes.

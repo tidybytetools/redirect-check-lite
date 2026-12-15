@@ -2,6 +2,6 @@
 FROM python:3.12-slim
 WORKDIR /app
 COPY . /app
-RUN pip install --no-cache-dir . && useradd -m app
+RUN pip install --no-cache-dir ".[mcp]" && useradd -m app
 USER app
 ENTRYPOINT ["redirect-check-lite-mcp"]
