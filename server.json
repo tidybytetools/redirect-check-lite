@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tidybytetools/redirect-check-lite",
+  "name": "com.tidybytetools/redirect-check-lite",
   "title": "redirect-check-lite",
   "description": "Free site-move redirect map tester. Use it when you ask: Check my redirect map after the site move.",
   "repository": {
